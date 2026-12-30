@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "挪威 2025/26 與 2026/27 法定育嬰津貼（Foreldrepenger：100% 49 週 245 日 vs 80% 61 週 1 日 306 日、1G=136,549 / 6G=819,294 [2026-05-01] 對照 1G=130,160 / 6G=780,960 [2025-05-01]、0.5G 門檻與 Engangsstønad 92,648、雙胞胎/三胞胎 flerbarnsdager、NAV 12/15 週 10.2% feriepenger 與可選雇主補差）之桌機雙欄一屏、手機直橫向觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵鼠、手機觸控與無頭離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "no-foreldrepenger-2026",
+      "name": "選擇 G-期別與胎數、輸入父母年薪與資格條件、調整 fellesperiode 分配比例與可選雇主補差，並排比較 100%（49 週）與 80%（61 週 1 日）家庭總給付、dagsats、NAV feriepenger 與 Engangsstønad",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 44px，首屏即見 100% vs 80% 家庭總給付對比、dagsats 與 feriepenger 摘要",
+          "fallback": "保留完整數值輸入、快速情境與純文字複製區",
+          "reason": "挪威準父母於手機快速比較 100% 與 80% 育嬰津貼總額"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左結果右輸入雙欄一屏收盡，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對 2025/26 vs 2026/27 G 值調升、100% vs 80% 差額與匯出明細"
+        }
+      ]
+    }
+  ]
+}

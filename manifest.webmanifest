@@ -1,0 +1,14 @@
+{
+  "name": "Foreldrepenger 100 % vs. 80 % kalkulator (Norge 2026/27)",
+  "short_name": "Foreldrepenger",
+  "description": "Norsk foreldrepenger-kalkulator for 2026/27 (1G = 136 549 kr, 6G = 819 294 kr) og 2025/26: sammenlign 100 % (49 uker) mot 80 % (61 uker og 1 dag), dagsats, NAV feriepenger og engangsstønad helt frakoblet.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#f6f4ef",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

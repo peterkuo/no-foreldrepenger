@@ -1,0 +1,1456 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "no-foreldrepenger",
+  "cases": [
+    {
+      "id": "no-01-equal-650k-2026",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-7",
+        "FTRL-14-8",
+        "FTRL-14-9",
+        "NAV-G-2026"
+      ],
+      "derivation": [
+        "Equal 650,000 NOK: daily100=2500, daily80=2000; 100% 245d=612,500 vs 80% 306d=612,000; NAV feriepenger 15,300 each"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "650000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "650000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "motherDaily100": "2500",
+        "motherDaily80": "2000",
+        "motherGross100": "425000",
+        "fatherGross100": "187500",
+        "householdGross100": "612500",
+        "motherGross80": "422000",
+        "fatherGross80": "190000",
+        "householdGross80": "612000",
+        "delta80Minus100": "-500",
+        "navFeriepenger100": "15300",
+        "navFeriepenger80": "15300"
+      }
+    },
+    {
+      "id": "no-02-above-6g-50-50-2026",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-7",
+        "FTRL-8-10",
+        "FTRL-22-11",
+        "NAV-G-2026"
+      ],
+      "derivation": [
+        "Both above 6G (819,294): daily100=3151, daily80=2521; 50/50 split 130d/115d (100%=771,995) & 161d/145d (80%=771,426); ferie 19,284 / 19,286"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "950000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "1100000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "50",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "sixGNok": "819294",
+        "motherDaily100": "3151",
+        "motherDaily80": "2521",
+        "motherDays100": "130",
+        "fatherDays100": "115",
+        "householdGross100": "771995",
+        "motherDays80": "161",
+        "fatherDays80": "145",
+        "householdGross80": "771426",
+        "delta80Minus100": "-569",
+        "navFeriepenger100": "19284",
+        "navFeriepenger80": "19286"
+      }
+    },
+    {
+      "id": "no-03-pre-may-2026-6g-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-fp-2025-05",
+      "evaluationDate": "2026-01-15",
+      "sourceRefs": [
+        "FTRL-14-7",
+        "NAV-G-2025"
+      ],
+      "derivation": [
+        "Pre-May 1, 2026 1G=130,160 / 6G=780,960: daily100=3004 (245d=735,980), daily80=2403 (306d=735,318)"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "950000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "1100000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "oneGNok": "130160",
+        "sixGNok": "780960",
+        "motherDaily100": "3004",
+        "motherDaily80": "2403",
+        "householdGross100": "735980",
+        "householdGross80": "735318",
+        "delta80Minus100": "-662"
+      }
+    },
+    {
+      "id": "no-04-unequal-80-wins-2026",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-9",
+        "FTRL-14-12"
+      ],
+      "derivation": [
+        "Mother 390k (1500/1200), Father 780k (3000/2400), Mother takes all fellesperiode: 100%=480,000 vs 80%=481,200 (+1,200 for 80%)"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "390000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "780000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "motherGross100": "255000",
+        "fatherGross100": "225000",
+        "householdGross100": "480000",
+        "motherGross80": "253200",
+        "fatherGross80": "228000",
+        "householdGross80": "481200",
+        "delta80Minus100": "1200"
+      }
+    },
+    {
+      "id": "no-05-unequal-100-wins-father-shared",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-9",
+        "FTRL-14-12"
+      ],
+      "derivation": [
+        "Mother 780k (3000/2400), Father 390k (1500/1200), Mother takes all fellesperiode: 100%=622,500 vs 80%=620,400 (-2,100)"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "780000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "390000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "motherGross100": "510000",
+        "fatherGross100": "112500",
+        "householdGross100": "622500",
+        "motherGross80": "506400",
+        "fatherGross80": "114000",
+        "householdGross80": "620400",
+        "delta80Minus100": "-2100"
+      }
+    },
+    {
+      "id": "no-06-half-g-cliff-engangs-father-only",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-6",
+        "FTRL-14-14",
+        "NAV-ENGANGS"
+      ],
+      "derivation": [
+        "Mother 68,000 (<0.5G) gets Engangsstønad 92,648; Father 520k gets 40w=200d (400,000) @ 100% / 52w1d=261d (417,600) @ 80%"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "68000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "520000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "motherEligible": false,
+        "fatherEligible": true,
+        "engangsstonadTotal": "92648",
+        "fatherDays100": "200",
+        "householdGross100": "400000",
+        "combinedStatutory100": "492648",
+        "navFeriepenger100": "12240",
+        "fatherDays80": "261",
+        "householdGross80": "417600",
+        "combinedStatutory80": "510248",
+        "navFeriepenger80": "12240"
+      }
+    },
+    {
+      "id": "no-07-half-g-exact-68275-eligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-6",
+        "NAV-G-2026"
+      ],
+      "derivation": [
+        "2026-05-01 0.5G = 68,274.50 -> integer ceiling 68,275 is eligible; daily100=263, daily80=210"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "68275",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "68275",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "motherEligible": true,
+        "fatherEligible": true,
+        "motherDaily100": "263",
+        "motherDaily80": "210",
+        "householdGross100": "64435",
+        "householdGross80": "64260",
+        "engangsstonadTotal": "0"
+      }
+    },
+    {
+      "id": "no-08-half-g-below-68274-ineligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-6",
+        "NAV-G-2026"
+      ],
+      "derivation": [
+        "2026-05-01 68,274 * 2 = 136,548 < 136,549 -> ineligible; falls back to Engangsstønad 92,648"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "68274",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "68274",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "motherEligible": false,
+        "fatherEligible": false,
+        "householdGross100": "0",
+        "engangsstonadTotal": "92648",
+        "combinedStatutory100": "92648"
+      }
+    },
+    {
+      "id": "no-09-half-g-2025-exact-65080",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-fp-2025-05",
+      "evaluationDate": "2026-01-15",
+      "sourceRefs": [
+        "FTRL-14-6",
+        "NAV-G-2025"
+      ],
+      "derivation": [
+        "2025-05-01 0.5G = 65,080 exact -> eligible; daily100=250, daily80=200"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "65080",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "65080",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "motherEligible": true,
+        "fatherEligible": true,
+        "motherDaily100": "250",
+        "motherDaily80": "200",
+        "householdGross100": "61250",
+        "householdGross80": "61200"
+      }
+    },
+    {
+      "id": "no-10-half-g-2025-below-65079",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-fp-2025-05",
+      "evaluationDate": "2026-01-15",
+      "sourceRefs": [
+        "FTRL-14-6",
+        "NAV-G-2025"
+      ],
+      "derivation": [
+        "2025-05-01 65,079 < 65,080 -> ineligible"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "65079",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "65079",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "motherEligible": false,
+        "fatherEligible": false,
+        "householdGross100": "0",
+        "engangsstonadTotal": "92648"
+      }
+    },
+    {
+      "id": "no-11-no-engangs-membership-false",
+      "origin": "independent-hand-calculation",
+      "kind": "edge-case",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "NAV-ENGANGS",
+        "FTRL-14-14"
+      ],
+      "derivation": [
+        "Mother ineligible and lacks 12m Folketrygden membership (motherEligibleEngangsstonad=0) -> Engangsstønad = 0"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "68000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "0",
+        "fatherAnnualNok": "520000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "motherEligible": false,
+        "fatherEligible": true,
+        "engangsstonadTotal": "0",
+        "householdGross100": "400000",
+        "combinedStatutory100": "400000"
+      }
+    },
+    {
+      "id": "no-12-neither-eligible-engangs-only",
+      "origin": "independent-hand-calculation",
+      "kind": "edge-case",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "NAV-ENGANGS"
+      ],
+      "derivation": [
+        "Neither parent eligible, mother has 12m membership -> 0 foreldrepenger, 92,648 Engangsstønad"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "0",
+        "motherWorked6Of10": "0",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "0",
+        "fatherWorked6Of10": "0",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "totalDays100": "0",
+        "totalDays80": "0",
+        "householdGross100": "0",
+        "engangsstonadTotal": "92648",
+        "combinedStatutory100": "92648"
+      }
+    },
+    {
+      "id": "no-13-neither-eligible-no-membership",
+      "origin": "independent-hand-calculation",
+      "kind": "edge-case",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "NAV-ENGANGS"
+      ],
+      "derivation": [
+        "Neither parent eligible and no 12m membership -> 0 total statutory benefit"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "0",
+        "motherWorked6Of10": "0",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "0",
+        "fatherAnnualNok": "0",
+        "fatherWorked6Of10": "0",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "householdGross100": "0",
+        "engangsstonadTotal": "0",
+        "combinedStatutory100": "0"
+      }
+    },
+    {
+      "id": "no-14-only-mother-eligible-full-period",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-9",
+        "FTRL-14-12"
+      ],
+      "derivation": [
+        "Only mother eligible (520k -> 2000/1600): inherits full 245d (490,000) @ 100% and 306d (489,600) @ 80%"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "520000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "0",
+        "fatherWorked6Of10": "0",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "motherEligible": true,
+        "fatherEligible": false,
+        "motherDays100": "245",
+        "fatherDays100": "0",
+        "householdGross100": "490000",
+        "motherDays80": "306",
+        "householdGross80": "489600",
+        "engangsstonadTotal": "0"
+      }
+    },
+    {
+      "id": "no-15-twins-both-eligible-2026",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-9",
+        "REGJ-2024-07"
+      ],
+      "derivation": [
+        "Twins (2 children) 520k/520k: 100%=330d (660,000), 80%=412d (659,200)"
+      ],
+      "input": {
+        "childrenCount": "2",
+        "motherAnnualNok": "520000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "520000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "totalDays100": "330",
+        "householdGross100": "660000",
+        "totalDays80": "412",
+        "householdGross80": "659200",
+        "delta80Minus100": "-800"
+      }
+    },
+    {
+      "id": "no-16-triplets-both-eligible-2026",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-9",
+        "REGJ-2024-07"
+      ],
+      "derivation": [
+        "Triplets (3+ children) 520k/520k: 100%=475d (+46w, 950,000), 80%=594d (+57w3d, 950,400)"
+      ],
+      "input": {
+        "childrenCount": "3",
+        "motherAnnualNok": "520000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "520000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "totalDays100": "475",
+        "householdGross100": "950000",
+        "totalDays80": "594",
+        "householdGross80": "950400",
+        "delta80Minus100": "400"
+      }
+    },
+    {
+      "id": "no-17-twins-only-father-eligible",
+      "origin": "independent-hand-calculation",
+      "kind": "edge-case",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-9",
+        "FTRL-14-14",
+        "NAV-ENGANGS"
+      ],
+      "derivation": [
+        "Twins father-only: 200+85=285d (570,000) @ 100%, 261+106=367d (587,200) @ 80%, plus 2x Engangsstønad (185,296)"
+      ],
+      "input": {
+        "childrenCount": "2",
+        "motherAnnualNok": "0",
+        "motherWorked6Of10": "0",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "520000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "fatherDays100": "285",
+        "householdGross100": "570000",
+        "fatherDays80": "367",
+        "householdGross80": "587200",
+        "engangsstonadTotal": "185296",
+        "combinedStatutory100": "755296",
+        "combinedStatutory80": "772496"
+      }
+    },
+    {
+      "id": "no-18-triplets-only-mother-eligible",
+      "origin": "independent-hand-calculation",
+      "kind": "edge-case",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-9"
+      ],
+      "derivation": [
+        "Triplets mother-only 520k: 475d (950,000) @ 100%, 594d (950,400) @ 80%"
+      ],
+      "input": {
+        "childrenCount": "3",
+        "motherAnnualNok": "520000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "0",
+        "fatherWorked6Of10": "0",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "motherDays100": "475",
+        "householdGross100": "950000",
+        "motherDays80": "594",
+        "householdGross80": "950400"
+      }
+    },
+    {
+      "id": "no-19-twins-engangs-double",
+      "origin": "independent-hand-calculation",
+      "kind": "edge-case",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "NAV-ENGANGS"
+      ],
+      "derivation": [
+        "Twins neither eligible, mother member -> 2 x 92,648 = 185,296"
+      ],
+      "input": {
+        "childrenCount": "2",
+        "motherAnnualNok": "0",
+        "motherWorked6Of10": "0",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "0",
+        "fatherWorked6Of10": "0",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "engangsstonadTotal": "185296",
+        "combinedStatutory100": "185296"
+      }
+    },
+    {
+      "id": "no-20-self-employed-zero-feriepenger",
+      "origin": "independent-hand-calculation",
+      "kind": "edge-case",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-8"
+      ],
+      "derivation": [
+        "Both self-employed: full foreldrepenger 612,500 / 612,000, but NAV feriepenger = 0"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "650000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "self_employed",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "650000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "self_employed",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "householdGross100": "612500",
+        "navFeriepenger100": "0",
+        "navFeriepenger80": "0"
+      }
+    },
+    {
+      "id": "no-21-mixed-emp-mother-self-father-emp",
+      "origin": "independent-hand-calculation",
+      "kind": "edge-case",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-8"
+      ],
+      "derivation": [
+        "Mother self-employed takes all opening 12w/15w -> NAV feriepenger = 0 despite father being employee"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "650000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "self_employed",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "650000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "navFeriepenger100": "0",
+        "navFeriepenger80": "0"
+      }
+    },
+    {
+      "id": "no-22-father-initial-2w-feriepenger-split",
+      "origin": "independent-hand-calculation",
+      "kind": "edge-case",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-8"
+      ],
+      "derivation": [
+        "Father 780k takes 2w (10d) in opening 12w/15w window, Mother 390k takes remaining 50d/65d -> ferie100=10,710, ferie80=10,404"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "390000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "780000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "2",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "navFeriepenger100": "10710",
+        "navFeriepenger80": "10404"
+      }
+    },
+    {
+      "id": "no-23-father-initial-6w-feriepenger-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-8",
+        "FTRL-14-9"
+      ],
+      "derivation": [
+        "Father 780k inputs 6w in opening window: capped at 3w=15d under 100% (12-9w -> 15*3000+45*1500=112,500 -> 11,475) and 6w=30d under 80% (15-9w -> 30*2400+45*1200=126,000 -> 12,852)"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "390000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "780000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "6",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "navFeriepenger100": "11475",
+        "navFeriepenger80": "12852"
+      }
+    },
+    {
+      "id": "no-24-employer-topup-above-6g-both",
+      "origin": "independent-hand-calculation",
+      "kind": "policy-option",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-7"
+      ],
+      "derivation": [
+        "Both 1,040,000 (uncapped 4000/3200 vs 6G cap 3151/2521) with employer >6G top-up: 100% delta 849*245=208,005, 80% delta 679*306=207,774"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "1040000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "1040000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "1",
+        "fatherEmployerTopUp": "1",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "householdGross100": "771995",
+        "employerSalaryTopUp100": "208005",
+        "employerSalaryTopUp80": "207774",
+        "employerPolicyTotal100": "208005",
+        "employerPolicyTotal80": "207774"
+      }
+    },
+    {
+      "id": "no-25-employer-feriepenger-10-2-full",
+      "origin": "independent-hand-calculation",
+      "kind": "policy-option",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-8"
+      ],
+      "derivation": [
+        "650k/650k with 10.2% full employer feriepenger: 100% 62,475-15,300=47,175; 80% 62,424-15,300=47,124"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "650000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "650000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "10.2"
+      },
+      "expected": {
+        "navFeriepenger100": "15300",
+        "employerFerieTopUp100": "47175",
+        "employerFerieTopUp80": "47124"
+      }
+    },
+    {
+      "id": "no-26-employer-feriepenger-12-0-full",
+      "origin": "independent-hand-calculation",
+      "kind": "policy-option",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-8"
+      ],
+      "derivation": [
+        "650k/650k with 12.0% 5-week tariff feriepenger: 100% 73,500-15,300=58,200; 80% 73,440-15,300=58,140"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "650000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "650000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "12.0"
+      },
+      "expected": {
+        "employerFerieTopUp100": "58200",
+        "employerFerieTopUp80": "58140"
+      }
+    },
+    {
+      "id": "no-27-rounding-half-up-boundary-260",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-8-10",
+        "FTRL-22-11"
+      ],
+      "derivation": [
+        "260,130 / 260 = 1,000.5 -> HALF_UP rounds to 1,001; (260,130*4)/1300 = 800.4 -> 800"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "260130",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "260130",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "motherDaily100": "1001",
+        "motherDaily80": "800",
+        "householdGross100": "245245",
+        "householdGross80": "244800"
+      }
+    },
+    {
+      "id": "no-28-may1-2026-exact-date-uprate",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-05-01",
+      "sourceRefs": [
+        "NAV-G-2026"
+      ],
+      "derivation": [
+        "Exact May 1, 2026 uprate date switches to 1G=136,549 / 6G=819,294 (daily100=3151, gross100=771,995)"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "950000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "950000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "oneGNok": "136549",
+        "sixGNok": "819294",
+        "motherDaily100": "3151",
+        "householdGross100": "771995"
+      }
+    },
+    {
+      "id": "no-29-apr30-2026-pre-uprate",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-fp-2025-05",
+      "evaluationDate": "2026-04-30",
+      "sourceRefs": [
+        "NAV-G-2025"
+      ],
+      "derivation": [
+        "April 30, 2026 stays on 2025/26 1G=130,160 / 6G=780,960 (daily100=3004, gross100=735,980)"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "950000",
+        "motherWorked6Of10": "1",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "950000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "oneGNok": "130160",
+        "sixGNok": "780960",
+        "motherDaily100": "3004",
+        "householdGross100": "735980"
+      }
+    },
+    {
+      "id": "no-30-worked-less-than-6-of-10-ineligible",
+      "origin": "independent-hand-calculation",
+      "kind": "edge-case",
+      "ruleVersion": "no-fp-2026-05",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "FTRL-14-6",
+        "FTRL-14-14"
+      ],
+      "derivation": [
+        "Mother 650k but worked <6/10m -> ineligible, gets 92,648 Engangsstønad; Father 650k gets 200d=500,000, combined 592,648"
+      ],
+      "input": {
+        "childrenCount": "1",
+        "motherAnnualNok": "650000",
+        "motherWorked6Of10": "0",
+        "motherEmployment": "employee",
+        "motherEligibleEngangsstonad": "1",
+        "fatherAnnualNok": "650000",
+        "fatherWorked6Of10": "1",
+        "fatherEmployment": "employee",
+        "motherSharedPct": "100",
+        "fatherInitialWeeksInFirst12": "0",
+        "motherEmployerTopUp": "0",
+        "fatherEmployerTopUp": "0",
+        "employerFeriepengerRate": "nav_only"
+      },
+      "expected": {
+        "motherEligible": false,
+        "fatherEligible": true,
+        "engangsstonadTotal": "92648",
+        "fatherDays100": "200",
+        "householdGross100": "500000",
+        "combinedStatutory100": "592648"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 0,
+      "decimal": ",",
+      "group": " ",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "10000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "650 000",
+        null
+      ],
+      "extra": [
+        [
+          "650000",
+          650000
+        ],
+        [
+          "136549",
+          136549
+        ],
+        [
+          "819294",
+          819294
+        ],
+        [
+          "10000000",
+          10000000
+        ],
+        [
+          "10000001",
+          null
+        ],
+        [
+          "-1",
+          null
+        ]
+      ],
+      "basis": "NO-FP-AMOUNT: Strict whole-NOK integer parser (0 decimals, ungrouped, unsigned, 0..10,000,000)"
+    },
+    "fields": {
+      "motherAnnualField": {
+        "field": "motherAnnualNok",
+        "outputId": "householdGross100",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "650000",
+          612500
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-100",
+            null
+          ],
+          [
+            "10000001",
+            null
+          ],
+          [
+            "650000.5",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "Folketrygdloven § 14-7: Mother annual income accepts 0..10,000,000 NOK"
+      },
+      "fatherAnnualField": {
+        "field": "fatherAnnualNok",
+        "outputId": "householdGross100",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "650000",
+          612500
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "10000001",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "Folketrygdloven § 14-7: Father annual income accepts 0..10,000,000 NOK"
+      },
+      "motherSharedPctField": {
+        "field": "motherSharedPct",
+        "outputId": "householdGross100",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "100",
+          612500
+        ],
+        "cases": [
+          [
+            "-1",
+            null
+          ],
+          [
+            "101",
+            null
+          ],
+          [
+            "50.5",
+            null
+          ]
+        ],
+        "basis": "Folketrygdloven § 14-12: Mother share of fellesperiode accepts integer 0..100%"
+      },
+      "fatherInitialWeeksField": {
+        "field": "fatherInitialWeeksInFirst12",
+        "outputId": "navFeriepenger100",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "2",
+          15300
+        ],
+        "cases": [
+          [
+            "-1",
+            null
+          ],
+          [
+            "7",
+            null
+          ],
+          [
+            "2.5",
+            null
+          ]
+        ],
+        "basis": "Folketrygdloven § 14-8 / § 14-9: Father initial weeks inside opening 12w/15w feriepenger window accepts integer 0..6 in standard births"
+      },
+      "childrenCountField": {
+        "field": "childrenCount",
+        "outputId": "totalDays100",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "2",
+          330
+        ],
+        "cases": [
+          [
+            "0",
+            null
+          ],
+          [
+            "4",
+            null
+          ],
+          [
+            "twins",
+            null
+          ]
+        ],
+        "basis": "Folketrygdloven § 14-9: Children count enum accepts 1, 2, or 3"
+      },
+      "motherEmploymentField": {
+        "field": "motherEmployment",
+        "outputId": "navFeriepenger100",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "self_employed",
+          0
+        ],
+        "cases": [
+          [
+            "freelance",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "Folketrygdloven § 14-8: Mother employment enum accepts employee or self_employed"
+      },
+      "fatherEmploymentField": {
+        "field": "fatherEmployment",
+        "outputId": "navFeriepenger100",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "employee",
+          15300
+        ],
+        "cases": [
+          [
+            "contractor",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "Folketrygdloven § 14-8: Father employment enum accepts employee or self_employed"
+      },
+      "engangsMembershipField": {
+        "field": "motherEligibleEngangsstonad",
+        "outputId": "engangsstonadTotal",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0",
+          0
+        ],
+        "cases": [
+          [
+            "yes",
+            null
+          ],
+          [
+            "2",
+            null
+          ]
+        ],
+        "basis": "NAV Engangsstønad: Mother >= 12m Folketrygden membership enum accepts 1 or 0"
+      },
+      "employerFerieRateField": {
+        "field": "employerFeriepengerRate",
+        "outputId": "employerFerieTopUp100",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "12.0",
+          58200
+        ],
+        "cases": [
+          [
+            "15.0",
+            null
+          ],
+          [
+            "full",
+            null
+          ]
+        ],
+        "basis": "Employer contractual feriepenger rate enum accepts nav_only, 10.2, or 12.0"
+      }
+    },
+    "boundaries": {
+      "halfG2026Cliff": {
+        "field": "motherAnnualNok",
+        "outputId": "motherDaily100",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "68274",
+          0
+        ],
+        "at": [
+          "68275",
+          263
+        ],
+        "after": [
+          "68276",
+          263
+        ],
+        "basis": "Folketrygdloven § 14-6 (2026-05-01): 0.5G = NOK 68,274.50 eligibility cliff (68,274 ineligible vs 68,275 eligible)"
+      },
+      "halfG2025Cliff": {
+        "field": "motherAnnualNok",
+        "outputId": "motherDaily100",
+        "evaluationDate": "2026-01-15",
+        "before": [
+          "65079",
+          0
+        ],
+        "at": [
+          "65080",
+          250
+        ],
+        "after": [
+          "65081",
+          250
+        ],
+        "basis": "Folketrygdloven § 14-6 (2025-05-01): 0.5G = NOK 65,080 eligibility cliff (65,079 ineligible vs 65,080 eligible)"
+      },
+      "sixG2026CapCliff": {
+        "field": "motherAnnualNok",
+        "outputId": "motherDaily100",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "819000",
+          3150
+        ],
+        "at": [
+          "819294",
+          3151
+        ],
+        "after": [
+          "900000",
+          3151
+        ],
+        "basis": "Folketrygdloven § 14-7 / § 8-10 (2026-05-01): 6G = NOK 819,294 cap (daily100 saturates at NOK 3,151)"
+      },
+      "may1Uprating2026": {
+        "field": "evaluationDate",
+        "outputId": "sixGNok",
+        "before": [
+          {
+            "evaluationDate": "2026-04-30"
+          },
+          780960
+        ],
+        "at": [
+          {
+            "evaluationDate": "2026-05-01"
+          },
+          819294
+        ],
+        "after": [
+          {
+            "evaluationDate": "2026-05-02"
+          },
+          819294
+        ],
+        "basis": "Trygdeoppgjøret 2026: 1G uprates from NOK 130,160 to NOK 136,549 on 2026-05-01 (6G 780,960 -> 819,294)"
+      },
+      "unequal80vs100Crossover": {
+        "field": "fatherAnnualNok",
+        "outputId": "delta80Minus100",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "motherAnnualNok": "390000",
+            "fatherAnnualNok": "450000",
+            "motherSharedPct": "100"
+          },
+          -50
+        ],
+        "at": [
+          {
+            "motherAnnualNok": "390000",
+            "fatherAnnualNok": "468000",
+            "motherSharedPct": "100"
+          },
+          0
+        ],
+        "after": [
+          {
+            "motherAnnualNok": "390000",
+            "fatherAnnualNok": "780000",
+            "motherSharedPct": "100"
+          },
+          1200
+        ],
+        "basis": "Folketrygdloven § 14-9: When mother takes all fellesperiode, 80% exceeds 100% once fatherDaily100 > 1.2 * motherDaily100"
+      }
+    }
+  }
+}

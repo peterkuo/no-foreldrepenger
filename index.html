@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="nb" data-region="NO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="Norsk foreldrepenger-kalkulator for 2026/27 (1G = 136 549 kr, 6G = 819 294 kr fra 1. mai 2026) og 2025/26: sammenlign 100 % (49 uker) mot 80 % (61 uker og 1 dag), dagsats, NAV feriepenger (12/15 uker) og engangsstønad — 100 % frakoblet.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Foreldrepenger 100 % vs. 80 % kalkulator (Norge 2026/27)">
+  <meta property="og:description" content="Eksakt BigInt-kalkulator for norske foreldrepenger 2026/27 (1G 136 549 kr / 6G 819 294 kr) vs. 2025/26: 100 % (49 uker) mot 80 % (61 uker 1 dag), flerbarnsdager, NAV feriepenger og engangsstønad.">
+  <title>Foreldrepenger 100 % vs. 80 %</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="NO">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="6" height="14" rx="1.5"/><rect x="14" y="10" width="6" height="10" rx="1.5"/><circle cx="12" cy="4" r="1.5"/></svg>
+          <strong id="appTitle" data-text="appTitle">Foreldrepenger 100 % vs. 80 %</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">NO · 2026/27</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langBtn" type="button" class="icon-btn" aria-label="Switch language (Norsk / English)" data-text="langSwitch">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Angre" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Gjør om" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Del lenke">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Hjelp og innstillinger" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Norske satser gjelder fra 1. mai 2026 (1G = 136 549 kr, 6G = 819 294 kr) mot 2025/26 (1G = 130 160 kr). Kontroller nye G-satser på nav.no etter 1. mai 2027.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageCorruptMsg">Lagrede innstillinger hadde et ugyldig eller ukjent format. Kjører med trygge standardverdier.</span>
+      <div class="banner-actions">
+        <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Nullstill lagrede data</button>
+        <button id="dismissStorageBannerBtn" type="button" class="btn-ghost" hidden data-text="storageDismissBtn">Lukk varsel</button>
+      </div>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Det oppsto en uventet feil. Nullstill inndata eller last siden på nytt.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Nullstill</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Seksjoner">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Resultat</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Inndata</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Detaljer</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Samlet brutto foreldrepenger (100 % vs. 80 %)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">Begge har rett</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">612 500 kr</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">100 % (49u) vs. 80 %: 612 000 kr (61u 1d · −500 kr)</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="bar100Label">100 % (49 u)</span>
+            <div class="bar-track"><span id="bar100Fill" class="bar-fill is-winner" style="width:100%"></span></div>
+            <strong id="bar100Val" class="bar-val num accent-text" dir="ltr">612 500 kr</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="bar80Label">80 % (61u 1d)</span>
+            <div class="bar-track"><span id="bar80Fill" class="bar-fill is-info" style="width:99.9%"></span></div>
+            <strong id="bar80Val" class="bar-val num" dir="ltr">612 000 kr</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barFerieLabel">NAV feriepenger</span>
+            <div class="bar-track"><span id="barFerieFill" class="bar-fill is-net" style="width:2.5%"></span></div>
+            <strong id="barFerieVal" class="bar-val num" dir="ltr">15 300 kr</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barEmpLabel">Arbeidsgiver +</span>
+            <div class="bar-track"><span id="barEmpFill" class="bar-fill is-warn" style="width:0%"></span></div>
+            <strong id="barEmpVal" class="bar-val num" dir="ltr">0 kr</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpi100Label">100 % dekning (brutto)</span>
+            <strong id="kpi100Out" class="num accent-text" dir="ltr">612 500 kr</strong>
+            <small id="kpi100Sub" class="cell-sub num" dir="ltr">245 dager (49 uker)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpi80Label">80 % dekning (brutto)</span>
+            <strong id="kpi80Out" class="num accent-text" dir="ltr">612 000 kr</strong>
+            <small id="kpi80Sub" class="cell-sub num" dir="ltr">306 dager (61 uker + 1 dag)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiFerieLabel">NAV feriepenger (10,2 %)</span>
+            <strong id="kpiFerieOut" class="num" dir="ltr">15 300 kr</strong>
+            <small id="kpiFerieSub" class="cell-sub num" dir="ltr">12u (100 %) · 15u (80 %): 15 300 kr</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiEngangsLabel">Engangsstønad (skattefri)</span>
+            <strong id="kpiEngangsOut" class="num" dir="ltr">0 kr</strong>
+            <small id="kpiEngangsSub" class="cell-sub num" dir="ltr">Mor har rett til foreldrepenger</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">Lovfestet fordeling og nøkkeltall</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Aktiv regel</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowCapLabel">Grunnbeløp (1G / 6G-tak)</td>
+                <td id="capCheckOut" class="num" dir="ltr">1G 136 549 kr · 6G 819 294 kr</td>
+              </tr>
+              <tr>
+                <td data-text="rowMotherLabel">Mor (dagsats · dager)</td>
+                <td id="motherDetailOut" class="num" dir="ltr">100 %: 2 500 kr × 170d · 80 %: 2 000 kr × 211d</td>
+              </tr>
+              <tr>
+                <td data-text="rowFatherLabel">Far/medmor (dagsats · dager)</td>
+                <td id="fatherDetailOut" class="num" dir="ltr">100 %: 2 500 kr × 75d · 80 %: 2 000 kr × 95d</td>
+              </tr>
+              <tr>
+                <td data-text="rowDeltaLabel">Differanse 80 % − 100 %</td>
+                <td id="deltaDetailOut" class="num" dir="ltr">−500 kr (+61 ekstra dager)</td>
+              </tr>
+              <tr>
+                <td data-text="rowEmpPolicyLabel">Arbeidsgiver-tillegg (valgfritt)</td>
+                <td id="empPolicyOut" class="num" dir="ltr">100 %: 0 kr · 80 %: 0 kr</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Kopier sammendrag</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Eksporter CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Skriv ut A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Del</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Inkluder tall</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="section-head">
+          <strong data-text="inputsTitle">Inntekt, kvote og fordeling</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Nullstill</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Hurtigvalg">
+          <button id="presetEqualBtn" type="button" class="chip-btn is-active" data-text="presetEqual">Lik 650k</button>
+          <button id="preset6GBtn" type="button" class="chip-btn" data-text="preset6G">Over 6G (50/50)</button>
+          <button id="presetUnequalBtn" type="button" class="chip-btn" data-text="presetUnequal">Ulik (80 % vinner)</button>
+          <button id="presetTwinsBtn" type="button" class="chip-btn" data-text="presetTwins">Tvillinger</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field span-2">
+            <span data-text="gPeriodLabel">G-periode (1. mai-regulering)</span>
+            <select id="gPeriodIn">
+              <option value="2026-05-01" selected data-text="gPeriod2026">Fra 1. mai 2026 (1G 136 549 · 6G 819 294 kr)</option>
+              <option value="2025-05-01" data-text="gPeriod2025">1. mai 2025–30. apr 2026 (1G 130 160 · 6G 780 960 kr)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="childrenLabel">Antall barn (flerbarnsdager)</span>
+            <select id="childrenCountIn">
+              <option value="1" selected data-text="children1">1 barn (49u / 61u 1d)</option>
+              <option value="2" data-text="children2">Tvillinger (+17u / +21u 1d)</option>
+              <option value="3" data-text="children3">Trillinger (3 barn · +46u / +57u 3d)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="motherSharedPctLabel">Mors andel av fellesperiode (%)</span>
+            <input id="motherSharedPctIn" type="text" inputmode="numeric" autocomplete="off" value="100" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="motherAnnualLabel">Mors årsinntekt (kr, brutto)</span>
+            <input id="motherAnnualIn" type="text" inputmode="numeric" autocomplete="off" value="650000" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="fatherAnnualLabel">Fars/medmors årsinntekt (kr, brutto)</span>
+            <input id="fatherAnnualIn" type="text" inputmode="numeric" autocomplete="off" value="650000" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="motherWorkedLabel">Mor: inntekt ≥ 6 av 10 mnd?</span>
+            <select id="motherWorkedIn">
+              <option value="1" selected data-text="yesOption">Ja (oppfyller § 14-6)</option>
+              <option value="0" data-text="noOption">Nei (&lt; 6 av 10 mnd)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="fatherWorkedLabel">Far/medmor: inntekt ≥ 6 av 10 mnd?</span>
+            <select id="fatherWorkedIn">
+              <option value="1" selected data-text="yesOption">Ja (oppfyller § 14-6)</option>
+              <option value="0" data-text="noOption">Nei (&lt; 6 av 10 mnd)</option>
+            </select>
+          </label>
+        </div>
+
+        <details id="advancedDetails" class="sub-panel">
+          <summary data-text="advancedSectionTitle">Arbeidsforhold, engangsstønad og feriepenger</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="motherEmpLabel">Mors arbeidsforhold (feriepenger)</span>
+              <select id="motherEmpIn">
+                <option value="employee" selected data-text="empEmployee">Arbeidstaker (NAV 10,2 %)</option>
+                <option value="self_employed" data-text="empSelfEmployed">Selvstendig / frilanser (0 kr)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="fatherEmpLabel">Fars/medmors arbeidsforhold</span>
+              <select id="fatherEmpIn">
+                <option value="employee" selected data-text="empEmployee">Arbeidstaker (NAV 10,2 %)</option>
+                <option value="self_employed" data-text="empSelfEmployed">Selvstendig / frilanser (0 kr)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="motherEngangsLabel">Mor: ≥ 12 mnd medlemskap (engangsstønad)?</span>
+              <select id="motherEngangsIn">
+                <option value="1" selected data-text="engangsYes">Ja (rett til 92 648 kr/barn)</option>
+                <option value="0" data-text="engangsNo">Nei (&lt; 12 mnd medlemskap)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="fatherInitWeeksLabel">Fars uker i første 12/15 uker (0–6)</span>
+              <input id="fatherInitWeeksIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <details id="employerDetails" class="sub-panel">
+          <summary data-text="employerSectionTitle">Arbeidsgiver-policy (valgfritt · ikke lovfestet)</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="motherTopUpLabel">Mors arbeidsgiver forskutterer over 6G?</span>
+              <select id="motherTopUpIn">
+                <option value="0" selected data-text="noTopUp">Nei (kun NAV opp til 6G)</option>
+                <option value="1" data-text="yesTopUp">Ja (full lønn over 6G)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="fatherTopUpLabel">Fars arbeidsgiver forskutterer over 6G?</span>
+              <select id="fatherTopUpIn">
+                <option value="0" selected data-text="noTopUp">Nei (kun NAV opp til 6G)</option>
+                <option value="1" data-text="yesTopUp">Ja (full lønn over 6G)</option>
+              </select>
+            </label>
+            <label class="field span-2">
+              <span data-text="employerFerieLabel">Arbeidsgivers feriepenge-policy</span>
+              <select id="employerFerieIn">
+                <option value="nav_only" selected data-text="ferieNavOnly">Kun NAV (12u / 15u @ 10,2 %)</option>
+                <option value="10.2" data-text="ferie102">Full opptjening 10,2 % hele perioden</option>
+                <option value="12.0" data-text="ferie120">Full opptjening 12,0 % (5 uker tariff)</option>
+              </select>
+            </label>
+          </div>
+        </details>
+
+        <p class="legal-note" data-text="legalNote">Kun brutto lovfestede NAV-ytelser (før skatt). Fast G-periode-estimator: ved uttak på hver sin side av 1. mai følger hver forelder G-beløpet på eget skjæringstidspunkt. Forutsetter at mor oppfyller aktivitetskravet (§ 14-13) fra uke 7 der far tar ut ikke-aktivitetsfrie dager. Arbeidsgiver-tillegg vises separat.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="toast-undo" hidden data-text="undoBtn">Angre</button>
+  </div>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head">
+      <strong data-text="helpTitle">Hjelp, kilder og personvern</strong>
+      <button id="closeHelpBtn" type="button" class="icon-btn" aria-label="Lukk">×</button>
+    </div>
+    <div class="dialog-body">
+      <section>
+        <h3 data-text="sourcesHeading">Offisielle norske primærkilder</h3>
+        <p data-text="sourcesBody">Folketrygdloven (LOV-1997-02-28-19) kap. 14 (§§ 14-6, 14-7, 14-8, 14-9, 14-12, 14-14), § 8-10 (6G-tak og 1/260 dagsats) og § 22-11 (avrunding til nærmeste hele krone); NAV Grunnbeløpet (nav.no/grunnbelopet: 1G = 136 549 kr fra 1. mai 2026; 130 160 kr for 2025/26); NAV Foreldrepenger og Engangsstønad (92 648 kr/barn); Regjeringens reform fra 1. juli 2024 (61 uker og 1 dag ved 80 %).</p>
+      </section>
+      <section>
+        <h3 data-text="assumptionsHeading">Lovfestede regler vs. arbeidsgiver-policy</h3>
+        <p data-text="assumptionsBody">Alle beregninger bruker eksakt BigInt-heltallsaritmetikk (avrundet til nærmeste hele krone etter § 22-11). Ved 80 % dekning rundes dagsats i ett steg: roundHalfUp((begrenset årsinntekt × 4) / 1300). NAV betaler 10,2 % feriepenger for de første 12 ukene (100 %) eller 15 ukene (80 %) samlet for husholdningen (kun arbeidstakere). Tillegg over 6G og utvidede feriepenger er valgfrie arbeidsgiver-forutsetninger.</p>
+      </section>
+      <section class="pref-row">
+        <span data-text="saveLocalLabel">Lagre inndata lokalt på denne enheten (av som standard)</span>
+        <div class="pref-btns">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalBtn">Lagre på denne enheten</button>
+          <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Slett lagrede data</button>
+        </div>
+      </section>
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updates">Oppdateringer og frakoblet bruk</h3>
+        <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">Oppdater app</button>
+        <p data-text="browserUpdates">Appen ser etter oppdateringer når du er tilkoblet.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="no-foreldrepenger-offline.html" data-text="downloadOffline">Last ned frakoblet HTML</a>
+        <p data-text="downloadHelp">Lagre én frittstående HTML-fil som fungerer uten internett.</p>
+        <div id="versions" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <a id="allVersions" href="./history/">Alle versjoner</a>
+        </div>
+      </section>
+      <!-- /web:install -->
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=no-foreldrepenger" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>
