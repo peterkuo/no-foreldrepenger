@@ -104,7 +104,8 @@ const messages = {
     errCorruptStorage: 'Lagrede data kunne ikke leses. Bruk «Nullstill lagrede data» i varselet øverst.',
     errInvalidHash: 'Delingslenken inneholder ugyldige parametere. Endre et felt eller nullstill.',
     errFatherInitRequiresBoth: 'Fars uker i de første 12/15 ukene kan bare være > 0 når begge foreldre har rett til foreldrepenger.',
-    errConflictDate: 'Valgt G-periode stemmer ikke med evalueringsdatoen.'
+    errConflictDate: 'Valgt G-periode stemmer ikke med evalueringsdatoen.',
+    shareApp: "Del denne appen"
   },
   en: {
     appTitle: 'Norway Foreldrepenger 100% vs 80%',
@@ -209,7 +210,8 @@ const messages = {
     errCorruptStorage: 'Saved data could not be read. Click "Reset saved data" in the banner above.',
     errInvalidHash: 'Shared link contains invalid parameters. Edit any field or reset.',
     errFatherInitRequiresBoth: 'Father initial weeks in first 12/15w can only be > 0 when both parents qualify for foreldrepenger.',
-    errConflictDate: 'Selected G-period conflicts with evaluationDate.'
+    errConflictDate: 'Selected G-period conflicts with evaluationDate.',
+    shareApp: "Share this app"
   }
 };
 

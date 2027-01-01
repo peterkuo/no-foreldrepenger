@@ -188,7 +188,7 @@ test('LAW_META & Europe/Oslo reviewDue boundary + directory/preview/offline/sw c
 
   const off = read('offline.html');
   assert.equal(off, offlineHTML(), 'Rebuild offline.html with node tools/offline.mjs');
-  assert.ok(fixedHTML(off, 'v001', read('LICENSE')).includes('no-foreldrepenger'));
+  assert.ok(fixedHTML(off, 'v002', read('LICENSE')).includes('no-foreldrepenger'));
 
   const files = new Set();
   const selfObj = { registration: { scope: 'https://example.org/no-foreldrepenger/' }, addEventListener() {} };

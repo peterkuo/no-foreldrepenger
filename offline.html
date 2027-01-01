@@ -944,6 +944,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
         </div>
       </section>
     <p data-text="fixedVersion"></p>
+      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
       <section class="dialog-footer-links">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
         <span>·</span>
@@ -974,7 +975,7 @@ SOFTWARE.</pre></details>
     </div>
   </dialog>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1083,7 +1084,8 @@ const messages = {
     errCorruptStorage: 'Lagrede data kunne ikke leses. Bruk «Nullstill lagrede data» i varselet øverst.',
     errInvalidHash: 'Delingslenken inneholder ugyldige parametere. Endre et felt eller nullstill.',
     errFatherInitRequiresBoth: 'Fars uker i de første 12/15 ukene kan bare være > 0 når begge foreldre har rett til foreldrepenger.',
-    errConflictDate: 'Valgt G-periode stemmer ikke med evalueringsdatoen.'
+    errConflictDate: 'Valgt G-periode stemmer ikke med evalueringsdatoen.',
+    shareApp: "Del denne appen"
   },
   en: {
     appTitle: 'Norway Foreldrepenger 100% vs 80%',
@@ -1188,7 +1190,8 @@ const messages = {
     errCorruptStorage: 'Saved data could not be read. Click "Reset saved data" in the banner above.',
     errInvalidHash: 'Shared link contains invalid parameters. Edit any field or reset.',
     errFatherInitRequiresBoth: 'Father initial weeks in first 12/15w can only be > 0 when both parents qualify for foreldrepenger.',
-    errConflictDate: 'Selected G-period conflicts with evaluationDate.'
+    errConflictDate: 'Selected G-period conflicts with evaluationDate.',
+    shareApp: "Share this app"
   }
 };
 
@@ -10625,6 +10628,20 @@ if (isNodeCjs) {
     evaluateRuntimeWithDrafts
   };
 }
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>
